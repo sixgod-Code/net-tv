@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/bg_surface"
+    android:padding="18dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="GitHub 全球直播源与多订阅管理"
+            android:textColor="@color/text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="并发拉取国内/国际 M3U 与 TXT 源；底部支持粘贴任意多条自定义订阅（每行 1 个链接）并直接叠加合并"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <RadioGroup
+            android:id="@+id/rgPresets"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+
+            <RadioButton
+                android:id="@+id/rbAllInOne"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="推荐：国内 IPv4 + 港台日韩 + 国际电影/体育/纪录/新闻"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <RadioButton
+                android:id="@+id/rbDomestic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="国内纯净 IPv4（央视 / 卫视 / 付费 / 地方）"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <RadioButton
+                android:id="@+id/rbGlobal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="海外全量（美 / 英 / 日 / 韩 / 港 / 台 / 全球华语）"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp" />
+
+            <RadioButton
+                android:id="@+id/rbCustomOnly"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="仅使用下方自定义订阅链接"
+                android:textColor="@color/accent_cyan"
+                android:textSize="13sp" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="自定义多源订阅（支持任意 M3U / TXT，每行一条链接）"
+            android:textColor="@color/accent_cyan"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/etCustomUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_card"
+            android:gravity="top|start"
+            android:hint="https://example.com/list1.m3u&#10;https://raw.githubusercontent.com/.../list2.txt"
+            android:inputType="textMultiLine|textUri"
+            android:minLines="3"
+            android:padding="10dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:textSize="12sp" />
+
+        <CheckBox
+            android:id="@+id/cbAppendCustom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="将自定义订阅叠加合并到当前预设源中"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp" />
+
+        <CheckBox
+            android:id="@+id/cbFilterIpv6"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="自动过滤纯 IPv6 源（当前内网纯 IPv4，建议开启）"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
