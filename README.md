@@ -1,64 +1,158 @@
-# SixGod TV
+# SixGod TV — 安卓极简无广告电视直播播放器（安装与自学使用指南）
 
-> Lightweight, zero-ad, native Android IPTV player powered by **Media3 ExoPlayer** — engineered for instant GitHub M3U/TXT playlist aggregation, automatic multi-line failover, full-screen cinema gestures, and Android Picture-in-Picture (PiP).
-
----
-
-## Highlights
-
-- **Parallel GitHub M3U & TXT Aggregation**: Fetches multiple public/custom M3U (`#EXTM3U`) and Diyp/TVBox TXT (`Group,#genre#`) playlists concurrently, deduplicates channels, and merges all backup stream URLs under each channel.
-- **6.5s Watchdog & Auto-Failover**: Automatically skips broken, timed-out, or stalled stream URLs to the next backup line, and remembers the last working stream URL per channel for instant startup next time.
-- **IPv4-First Network Hygiene**: Optional 1-tap IPv6 literal URL filter (`http://[...]`) for IPv4-only LANs, plus offline-first local JSON playlist caching for sub-second cold starts.
-- **Phone-First Cinema UX + TV D-Pad Ready**:
-  - **Portrait**: 16:9 video canvas + pinned `PiP` & `Fullscreen` buttons + instant channel search + scrollable group tabs + `★ Favorites`.
-  - **Landscape Fullscreen**: Edge-to-edge immersive view, left-side brightness gesture, right-side volume gesture, double-tap play/pause, aspect ratio cycling (`Fit` / `Zoom` / `Fill`), and non-blocking slide-over channel drawer.
-  - **Native Picture-in-Picture (PiP)**: Shrinks seamlessly into a floating 16:9 window when pressing Home on Android 8+.
-- **Multi-Subscription Custom Manager**: Paste any number of custom M3U / TXT URLs (one per line) and either replace or merge them alongside built-in presets.
-- **Broad Android Compatibility**: Built with pure XML Views + Media3 `1.5.1` (`minSdk = 23` / Android 6.0+, `targetSdk = 35`), tiny ~7.5 MB APK with zero ad SDKs or telemetry.
+**SixGod TV** 是一款**无广告、极简、开源**的原生安卓网络电视（IPTV）直播播放器，基于 Google **Media3 ExoPlayer** 开发，同时支持**安卓手机、平板与安卓电视 / 电视盒子**（Android 6.0 及以上，安装包仅约 7.5 MB）。装好就能看，内置公共直播源聚合、6.5 秒卡顿自动换线、画中画小窗和全屏手势。
 
 ---
 
-## Built-in Playlist Presets
+## 一、直接下载安装（小白 1 分钟搞定，不用编译）
 
-| Preset | Sources Included |
+日常使用**完全不需要懂编程或编译源码**，直接下载打包好的 APK 安装即可。
+
+### 1. 下载最新安装包
+前往 GitHub Releases 页面下载最新版 APK（如 `SixGodTV-v1.1.0.apk`）：
+- 下载地址：**[https://github.com/sixgod-Code/sixgod-tv/releases](https://github.com/sixgod-Code/sixgod-tv/releases)**
+
+### 2. 安卓手机 / 平板安装步骤
+1. 在手机浏览器打开上方 Releases 页面，点击最新版本的 `.apk` 文件下载。
+2. 下载完成后，在通知栏或「文件管理 → Download」中找到该 APK 文件并点击。
+3. 如果系统弹出「为了安全，禁止安装未知来源应用」提示，点击**设置**并开启**「允许来自此来源的应用」**（不同品牌手机叫法略有差异，按提示允许即可）。
+4. 点击**安装**，完成后在桌面找到 **SixGod TV** 图标打开即可使用。
+
+### 3. 安卓电视 / 电视盒子安装步骤
+**方法 A：U 盘安装（最简单，推荐）**
+1. 用电脑从 Releases 页面下载 `SixGodTV-v1.1.0.apk`，复制到 U 盘根目录。
+2. 将 U 盘插到电视或电视盒子的 USB 接口上。
+3. 在电视上打开自带的**「文件管理」**（或「媒体中心 / U 盘助手」），找到 U 盘里的 APK 文件，按遥控器确认键安装即可。
+
+**方法 B：无线 ADB 安装（适合同局域网电脑操作）**
+1. 在电视/盒子「设置 → 关于本机」里连续点击「版本号」开启开发者模式，并打开 **ADB 调试（网络调试）**，同时记下电视的局域网 IP。
+2. 在同一 Wi-Fi 下的电脑终端执行：
+   ```bash
+   adb connect <电视局域网IP>:5555
+   adb install -r SixGodTV-v1.1.0.apk
+   ```
+3. 看到 `Success` 即安装成功。SixGod TV 已注册电视桌面入口（`LEANBACK_LAUNCHER`），可直接在电视应用列表中打开。
+
+---
+
+## 二、首次打开与日常使用（手把手）
+
+首次打开 App 时，会自动并发拉取内置的 GitHub 公共直播源列表并缓存到本机；下次冷启动会**秒开本地缓存**，同时后台静默同步最新频道列表。
+
+### 1. 内置播放源预设
+点击播放画面右上角的 **`⚙ 源设置`**，可以根据网络和观看习惯切换 4 种预设：
+
+| 预设名称 | 包含内容说明 |
 | :--- | :--- |
-| **All-in-One (Default)** | Guovin IPv4 dual-source + `iptv-org` HK / TW / JP / KR / Movies / Sports / Documentary / News |
-| **Domestic IPv4 Only** | Guovin GitHub Pages IPv4 + Guovin Raw IPv4 |
-| **Global Countries** | `iptv-org` US / UK / JP / KR / HK / TW / Global Chinese |
-| **Custom Multi-URL** | Any user-supplied M3U / M3U8 / TXT URLs (supports multi-line merge) |
+| **推荐：国内 IPv4 + 港台日韩 + 国际电影/体育/纪录/新闻**（默认） | 聚合 Guovin 国内 IPv4 双源 + `iptv-org` 香港、台湾、日本、韩国频道及国际电影、体育、纪录片、新闻 |
+| **国内纯净 IPv4（央视 / 卫视 / 付费 / 地方）** | 仅拉取 Guovin GitHub Pages + GitHub Raw 国内 IPv4 双源，列表精简、切换更快 |
+| **海外全量（美 / 英 / 日 / 韩 / 港 / 台 / 全球华语）** | 聚合 `iptv-org` 美国、英国、日本、韩国、香港、台湾及全球华语频道 |
+| **仅使用下方自定义订阅链接** | 不拉取内置预设，只加载你自己填写的 M3U / TXT 订阅地址 |
 
-> **Disclaimer**: This project is an open-source media player client only. It does not host, redistribute, or control any video streams. All built-in presets point solely to publicly available third-party open-source index repositories (`iptv-org/iptv`, `Guovin/iptv-api`).
+### 2. 竖屏模式操作（手机单手刷台）
+- **上方 16:9 播放区**：单击画面显示或隐藏悬浮控制栏（4 秒无操作自动隐藏）：
+  - **左上角**：显示当前频道名、所属分组、当前线路编号（如 `线路 1/3`）及实时视频分辨率（如 `1920×1080`）。
+  - **右上角**：**`☆ 收藏`**（收藏后变为 **`★ 已收藏`**）与 **`⚙ 源设置`**。
+  - **底部控制栏**：左侧可左右滑动，包含 **`⏮`**（上一台）、**`⏭`**（下一台）、**`⇄ 线路 X/Y`**（手动切换当前频道的备用线路）、**`适应`**（切换画面比例）；右侧常驻 **`⧉ 画中画`** 和 **`⛶ 全屏`**。
+- **下方频道区**：
+  - **搜索框**：输入关键词（如 `CCTV5`、`湖南`、`凤凰`）实时模糊搜索频道名或分组；右侧 **`↻ 刷新`** 可随时手动重新拉取最新直播源。
+  - **分组标签**：横向滑动切换 `全部`、**`★ 收藏`**（收藏至少 1 个频道后自动出现）以及各频道分类。
+  - **频道列表**：点击频道名立即播放，点击频道右侧星标可快速收藏或取消收藏。
+
+### 3. 横屏全屏手势与操作（沉浸观影）
+点击右下角 **`⛶ 全屏`**（或将手机横置）进入沉浸全屏模式，自动隐藏状态栏与导航栏：
+
+| 操作方式 | 对应功能 |
+| :--- | :--- |
+| **画面左侧上下滑动** | 调节当前屏幕亮度（屏幕中央实时提示 `☀ 亮度 xx%`） |
+| **画面右侧上下滑动** | 调节媒体音量（屏幕中央实时提示 `🔊 音量 xx%`） |
+| **双击画面任意处** | 暂停 / 继续播放（提示 `⏸ 已暂停` / `▶ 继续播放`） |
+| **单击画面** | 唤出或隐藏悬浮控制栏 |
+| **点击底部 `☰ 频道`** | 从左侧滑出半透明**频道抽屉**，边看边选分组和换台，不中断当前播放；点击 `关闭` 或空白画面收起 |
+| **点击底部 `适应`** | 循环切换画面比例：**`适应`**（Fit，保持原比例不裁切）→ **`铺满`**（Zoom，等比放大去黑边）→ **`拉伸`**（Fill，铺满整屏） |
+| **点击 `⛶ 退出全屏` 或按返回键** | 退回竖屏模式 |
+
+### 4. 电视遥控器方向键操作
+在安卓电视或电视盒子上使用时，支持直接用遥控器换台：
+- **方向键上 / 频道+**：切换上一个频道
+- **方向键下 / 频道-**：切换下一个频道
+- **返回键**：优先关闭频道抽屉，其次退出全屏，再次退出应用
 
 ---
 
-## Build from Source
+## 三、导入自己的自定义直播源（M3U / TXT 多订阅管理）
 
-Requirements: **JDK 17**, **Android SDK (API 35)**, **Gradle 8.10+**.
+如果你手头有自己收集或运营商内网的直播源，只需 3 步就能导入：
+
+1. 点击播放界面右上角的 **`⚙ 源设置`**，打开「GitHub 全球直播源与多订阅管理」弹窗。
+2. 在底部的 **「自定义多源订阅」** 输入框中，粘贴你的订阅链接（**支持多条，每行粘贴一个以 `http://` 或 `https://` 开头的链接**）：
+   - 支持标准 **M3U / M3U8** 格式（以 `#EXTM3U` / `#EXTINF` 开头）
+   - 支持常见 **TVBox / DIYP TXT** 格式（`分组名,#genre#` + `频道名,播放地址1#播放地址2`）
+   - 播放协议支持 `http://`、`https://`、`rtsp://`
+3. 选择加载方式后，点击 **`保存并刷新`**：
+   - **合并叠加模式（推荐）**：上方选任意内置预设，并保持勾选 **`将自定义订阅叠加合并到当前预设源中`**，App 会把你的自定义源和内置源并发拉取并合并去重，同名频道自动汇聚多条备用线路。
+   - **纯自定义替换模式**：上方单选 **`仅使用下方自定义订阅链接`**，只加载你自己导入的频道。
+
+---
+
+## 四、常见问题排查（FAQ）
+
+### Q1：某些频道一直转圈、缓冲超过 6.5 秒怎么办？
+不用手动折腾，SixGod TV 内置了 **6.5 秒看门狗自动换线机制**：
+- 如果某条线路无法连接、播放出错，或缓冲超过 **6.5 秒**仍未出画面，播放器会自动跳到该频道的下一条备用线路，并在画面中央提示切换进度。
+- 一旦某条线路成功播放，App 会**自动记住它作为该频道的首选线路**，下次点开直接秒播。
+- 如果播放中觉得当前线路清晰度不高或偶尔卡顿，也可以单击画面后点底部的 **`⇄ 线路 X/Y`** 手动切换其他备用源。
+
+### Q2：家里没开 IPv6，导致很多台打不开或换台很慢？
+点击播放界面右上角 **`⚙ 源设置`** → 确认已勾选 **`自动过滤纯 IPv6 源（当前内网纯 IPv4，建议开启）`**（默认已开启）→ 点击 **`保存并刷新`**。
+- 开启后解析器会自动剔除 `http://[...]` 格式的纯 IPv6 线路，防止播放器在无 IPv6 环境下白等超时。
+- 如果你家宽带和路由器已经开通公网 IPv6，可以取消勾选以解锁更多高清 IPv6 线路。
+
+### Q3：切后台回微信时，想用小窗继续看直播怎么办？
+SixGod TV 原生支持 Android 8.0 及以上系统的**画中画（PiP）**功能：
+- 播放时点击底部 **`⧉ 画中画`** 按钮，或者**直接按 Home 键 / 上滑返回桌面**，视频会自动缩小为 16:9 悬浮小窗继续播放。
+- 如果切回桌面没有变成小窗，请检查手机：**系统设置 → 应用管理 → SixGod TV → 画中画**，确认已开启权限。
+
+### Q4：首次打开提示「GitHub 直播源拉取失败」或超时怎么办？
+内置预设源托管在 GitHub 公共开源仓库，国内部分宽带直连 GitHub 偶尔会波动：
+- 可以点击搜索框右侧的 **`↻ 刷新`** 多试一次，或临时切换手机流量 / 稳定网络拉取一次（拉取成功后会自动缓存到本地 JSON 文件，以后即使断网或 GitHub 波动也能秒开频道列表）。
+- 也可以在 **`⚙ 源设置`** 中选择「仅使用下方自定义订阅链接」，填入你能稳定访问的 M3U/TXT 源地址。
+
+---
+
+## 五、项目结构与技术栈（自学参考）
+
+本项目采用纯 AndroidX 原生 View（无 Compose 运行时开销，低内存老旧电视盒子也能流畅运行）：
+
+- **语言**：Kotlin 2.0.21 + 协程（`Dispatchers.IO` 并发拉取多份播放列表）
+- **播放器内核**：AndroidX Media3 ExoPlayer `1.5.1`（支持 HLS / RTSP / HTTP 跨协议重定向）
+- **核心源码文件（`app/src/main/java/com/sixgod/tv/`）**：
+  - `MainActivity.kt`：播放器初始化、6.5 秒看门狗自动换线、横竖屏切换、手势亮度/音量调节、画中画（PiP）与遥控器按键监听
+  - `PlaylistRepository.kt`：并发下载多源列表、本地 JSON 缓存、收藏与首选线路持久化
+  - `M3uParser.kt`：同时解析标准 `#EXTM3U` 与 TVBox/DIYP `,#genre#` 文本源，完成频道归一化去重、多线路合并与 IPv6 过滤
+  - `Models.kt`：内置预设源配置与频道数据模型
+  - `Adapters.kt`：分组标签与频道列表适配器
+
+---
+
+## 六、开发者从源码编译（可选）
+
+环境要求：**JDK 17**、**Android SDK（API 35，minSdk 23）**、**Gradle 8.10+**。
 
 ```bash
-# 1. Configure Android SDK path
+# 1. 在项目根目录配置 Android SDK 路径
 echo "sdk.dir=/path/to/Android/Sdk" > local.properties
 
-# 2. Build Release APK
+# 2. 编译 Release 安装包
 gradle assembleRelease --no-daemon
 
-# Output APK:
+# 生成的 APK 路径：
 # app/build/outputs/apk/release/app-release.apk
 ```
 
-Prebuilt APKs are available on the [Releases](https://github.com/sixgod-Code/sixgod-tv/releases) page.
-
 ---
 
-## Tech Stack
+## 开源协议与免责声明
 
-- **Language**: Kotlin 2.0.21
-- **Media Engine**: AndroidX Media3 ExoPlayer (`1.5.1` — HLS, RTSP, HTTP/HTTPS progressive with cross-protocol redirects)
-- **Concurrency**: Kotlin Coroutines (`Dispatchers.IO` parallel playlist fetching)
-- **UI**: Pure AndroidX Views, RecyclerView, Material Components (zero Compose overhead for low-RAM devices)
-
----
-
-## License
-
-[MIT](LICENSE)
+- **开源协议**：[MIT](LICENSE)
+- **免责声明**：本项目仅作为开源本地媒体播放器客户端，不托管、不制作、不分发任何视频直播流。内置预设仅指向公开的第三方开源索引仓库（`iptv-org/iptv`、`Guovin/iptv-api`），请遵守当地法律法规合理使用。
