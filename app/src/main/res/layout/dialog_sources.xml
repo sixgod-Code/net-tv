@@ -22,7 +22,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="并发拉取国内/国际 M3U 与 TXT 源；底部支持粘贴任意多条自定义订阅（每行 1 个链接）并直接叠加合并"
+            android:text="并发拉取国内/国际 M3U 与 TXT 源；成人频道默认关闭，需年满 18 岁后手动开启。底部支持粘贴任意多条自定义订阅（每行 1 个链接）并直接叠加合并"
             android:textColor="@color/text_secondary"
             android:textSize="12sp" />
 
@@ -62,6 +62,14 @@
                 android:layout_height="wrap_content"
                 android:text="仅使用下方自定义订阅链接"
                 android:textColor="@color/accent_cyan"
+                android:textSize="13sp" />
+
+            <RadioButton
+                android:id="@+id/rbAdult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="成人频道 18+（AdultIPTV.net / MyCamTV 公开直播）"
+                android:textColor="@color/accent_gold"
                 android:textSize="13sp" />
         </RadioGroup>
 
@@ -104,6 +112,15 @@
             android:layout_marginTop="2dp"
             android:text="自动过滤纯 IPv6 源（当前内网纯 IPv4，建议开启）"
             android:textColor="@color/text_primary"
+            android:textSize="12sp" />
+
+        <CheckBox
+            android:id="@+id/cbIncludeAdult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="叠加成人频道到当前预设（18+，默认关闭）"
+            android:textColor="@color/accent_gold"
             android:textSize="12sp" />
     </LinearLayout>
 </ScrollView>

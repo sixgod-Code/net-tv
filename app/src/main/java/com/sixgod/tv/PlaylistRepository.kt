@@ -39,6 +39,10 @@ class PlaylistRepository(private val context: Context) {
         get() = prefs.getBoolean("filter_ipv6", true)
         set(value) = prefs.edit().putBoolean("filter_ipv6", value).apply()
 
+    var includeAdultChannels: Boolean
+        get() = prefs.getBoolean("include_adult_channels", false)
+        set(value) = prefs.edit().putBoolean("include_adult_channels", value).apply()
+
     var lastChannelId: String?
         get() = prefs.getString("last_channel_id", null)
         set(value) = prefs.edit().putString("last_channel_id", value).apply()
@@ -126,9 +130,18 @@ class PlaylistRepository(private val context: Context) {
 
     suspend fun fetchFromGitHub(): LoadResult = withContext(Dispatchers.IO) {
         val customFeeds = parseCustomFeeds()
+        val adultOverlayFeeds =
+            if (includeAdultChannels && selectedPreset != SourcePreset.ADULT_18) {
+                SourcePreset.ADULT_FEEDS
+            } else {
+                emptyList()
+            }
         val targetFeeds = when (selectedPreset) {
-            SourcePreset.CUSTOM_ONLY -> customFeeds
-            else -> if (appendCustomToPreset) selectedPreset.feeds + customFeeds else selectedPreset.feeds
+            SourcePreset.CUSTOM_ONLY -> customFeeds + adultOverlayFeeds
+            else -> {
+                val presetFeeds = selectedPreset.feeds + adultOverlayFeeds
+                if (appendCustomToPreset) presetFeeds + customFeeds else presetFeeds
+            }
         }
 
         if (targetFeeds.isEmpty()) {
@@ -167,10 +180,12 @@ class PlaylistRepository(private val context: Context) {
             saveCache(channels)
         }
         val totalLines = channels.sumOf { it.urls.size }
+        val adultHint =
+            if (includeAdultChannels && selectedPreset != SourcePreset.ADULT_18) " + 成人频道" else ""
         LoadResult(
             channels = channels,
             fromCache = false,
-            summary = "${selectedPreset.label} · ${channels.size} 频道 / $totalLines 线路 (${fetchedPayloads.size}/${targetFeeds.size} 源在线)"
+            summary = "${selectedPreset.label}$adultHint · ${channels.size} 频道 / $totalLines 线路 (${fetchedPayloads.size}/${targetFeeds.size} 源在线)"
         )
     }
 

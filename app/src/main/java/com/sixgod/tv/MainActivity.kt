@@ -474,10 +474,14 @@ class MainActivity : AppCompatActivity() {
 
     private fun rebuildGroupsAndList() {
         val dynamicGroups = allChannels.map { it.group }.distinct()
+        val adultGroups = dynamicGroups.filter {
+            it.startsWith("🔞") || it.contains("成人") || it.equals("XXX", ignoreCase = true)
+        }
         val groups = buildList {
             add("全部")
             if (favorites.isNotEmpty()) add("★ 收藏")
-            addAll(dynamicGroups)
+            addAll(adultGroups)
+            addAll(dynamicGroups.filterNot { it in adultGroups })
         }
         if (selectedGroup !in groups) {
             selectedGroup = "全部"
@@ -573,32 +577,56 @@ class MainActivity : AppCompatActivity() {
         val etCustom = view.findViewById<EditText>(R.id.etCustomUrl)
         val cbAppend = view.findViewById<CheckBox>(R.id.cbAppendCustom)
         val cbIpv6 = view.findViewById<CheckBox>(R.id.cbFilterIpv6)
+        val cbAdult = view.findViewById<CheckBox>(R.id.cbIncludeAdult)
 
         etCustom.setText(repo.customUrlsText)
         cbAppend.isChecked = repo.appendCustomToPreset
         cbIpv6.isChecked = repo.filterIpv6
+        cbAdult.isChecked = repo.includeAdultChannels
 
         val checkedId = when (repo.selectedPreset) {
             SourcePreset.ALL_IN_ONE -> R.id.rbAllInOne
             SourcePreset.DOMESTIC_IPV4 -> R.id.rbDomestic
             SourcePreset.GLOBAL_COUNTRIES -> R.id.rbGlobal
             SourcePreset.CUSTOM_ONLY -> R.id.rbCustomOnly
+            SourcePreset.ADULT_18 -> R.id.rbAdult
         }
         rg.check(checkedId)
 
         AlertDialog.Builder(this)
             .setView(view)
             .setPositiveButton("保存并刷新") { _, _ ->
-                repo.selectedPreset = when (rg.checkedRadioButtonId) {
+                val newPreset = when (rg.checkedRadioButtonId) {
                     R.id.rbDomestic -> SourcePreset.DOMESTIC_IPV4
                     R.id.rbGlobal -> SourcePreset.GLOBAL_COUNTRIES
                     R.id.rbCustomOnly -> SourcePreset.CUSTOM_ONLY
+                    R.id.rbAdult -> SourcePreset.ADULT_18
                     else -> SourcePreset.ALL_IN_ONE
                 }
-                repo.customUrlsText = etCustom.text.toString().trim()
-                repo.appendCustomToPreset = cbAppend.isChecked
-                repo.filterIpv6 = cbIpv6.isChecked
-                refreshPlaylist(autoPlayIfIdle = true)
+                val overlayAdult = cbAdult.isChecked
+                val enablingAdult = newPreset == SourcePreset.ADULT_18 || overlayAdult
+                val alreadyEnabledAdult =
+                    repo.includeAdultChannels || repo.selectedPreset == SourcePreset.ADULT_18
+
+                val persistAndRefresh = {
+                    repo.selectedPreset = newPreset
+                    repo.customUrlsText = etCustom.text.toString().trim()
+                    repo.appendCustomToPreset = cbAppend.isChecked
+                    repo.filterIpv6 = cbIpv6.isChecked
+                    repo.includeAdultChannels = overlayAdult || newPreset == SourcePreset.ADULT_18
+                    refreshPlaylist(autoPlayIfIdle = true)
+                }
+
+                if (enablingAdult && !alreadyEnabledAdult) {
+                    AlertDialog.Builder(this)
+                        .setTitle("成人内容确认（18+）")
+                        .setMessage("成人频道仅限年满 18 岁的成年人观看。确认你已年满 18 岁，并继续加载公开成人直播源？")
+                        .setPositiveButton("我已满 18 岁") { _, _ -> persistAndRefresh() }
+                        .setNegativeButton("取消", null)
+                        .show()
+                } else {
+                    persistAndRefresh()
+                }
             }
             .setNegativeButton("取消", null)
             .show()
