@@ -1,6 +1,8 @@
-# SixGod TV — 安卓极简无广告电视直播播放器（安装与自学使用指南）
+# Net TV (SixGod TV) — 安卓极简无广告公网电视直播播放器（安装与自学使用指南）
 
-**SixGod TV** 是一款**无广告、极简、开源**的原生安卓网络电视（IPTV）直播播放器，基于 Google **Media3 ExoPlayer** 开发，同时支持**安卓手机、平板与安卓电视 / 电视盒子**（Android 6.0 及以上，安装包仅约 7.5 MB）。装好就能看，内置公共直播源聚合、6.5 秒卡顿自动换线、画中画小窗和全屏手势。
+**Net TV**（原名 SixGod TV，桌面显示名 `Net TV`）是一款**无广告、极简、开源**的原生安卓公网网络电视（IPTV）直播播放器，基于 Google **Media3 ExoPlayer** 开发，同时支持**安卓手机、平板与安卓电视 / 电视盒子**（Android 6.0 及以上，安装包仅约 7.5 MB）。装好就能直连公网源看，内置公共直播源聚合、6.5 秒卡顿自动换线、画中画小窗和全屏手势。
+
+> 若配合 N1 旁路由本地聚合代理（`luci-app-iptv-hub`）使用，请选用更轻量的局域网专用端 **Local TV**（[`sixgod-tv-lite`](https://github.com/sixgod-Code/sixgod-tv-lite)）。
 
 ---
 
