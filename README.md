@@ -1,6 +1,6 @@
-# Net TV (SixGod TV) — 安卓极简无广告公网电视直播播放器（安装与自学使用指南）
+# Net TV — 安卓极简无广告公网电视直播播放器（安装与自学使用指南）
 
-**Net TV**（原名 SixGod TV，桌面显示名 `Net TV`）是一款**无广告、极简、开源**的原生安卓公网网络电视（IPTV）直播播放器，基于 Google **Media3 ExoPlayer** 开发，同时支持**安卓手机、平板与安卓电视 / 电视盒子**（Android 6.0 及以上，安装包仅约 7.5 MB）。装好就能直连公网源看，内置公共直播源聚合、6.5 秒卡顿自动换线、画中画小窗和全屏手势。
+**Net TV** 是一款**无广告、极简、开源**的原生安卓公网网络电视（IPTV）直播播放器，基于 Google **Media3 ExoPlayer** 开发，同时支持**安卓手机、平板与安卓电视 / 电视盒子**（Android 6.0 及以上）。装好就能直连公网源看，内置公共直播源聚合、6.5 秒卡顿自动换线、画中画小窗和全屏手势。
 
 > 若配合 N1 旁路由本地聚合代理（`luci-app-iptv-hub`）使用，请选用更轻量的局域网专用端 **Local TV**（[`sixgod-tv-lite`](https://github.com/sixgod-Code/sixgod-tv-lite)）。
 
@@ -11,18 +11,18 @@
 日常使用**完全不需要懂编程或编译源码**，直接下载打包好的 APK 安装即可。
 
 ### 1. 下载最新安装包
-前往 GitHub Releases 页面下载最新版 APK（如 `SixGodTV-v1.1.0.apk`）：
-- 下载地址：**[https://github.com/sixgod-Code/sixgod-tv/releases](https://github.com/sixgod-Code/sixgod-tv/releases)**
+前往 GitHub Releases 页面下载最新版 APK（如 `NetTV-v1.1.2.apk`）：
+- 下载地址：**[https://github.com/sixgod-Code/net-tv/releases](https://github.com/sixgod-Code/net-tv/releases)**
 
 ### 2. 安卓手机 / 平板安装步骤
 1. 在手机浏览器打开上方 Releases 页面，点击最新版本的 `.apk` 文件下载。
 2. 下载完成后，在通知栏或「文件管理 → Download」中找到该 APK 文件并点击。
 3. 如果系统弹出「为了安全，禁止安装未知来源应用」提示，点击**设置**并开启**「允许来自此来源的应用」**（不同品牌手机叫法略有差异，按提示允许即可）。
-4. 点击**安装**，完成后在桌面找到 **SixGod TV** 图标打开即可使用。
+4. 点击**安装**，完成后在桌面找到 **Net TV** 图标打开即可使用。
 
 ### 3. 安卓电视 / 电视盒子安装步骤
 **方法 A：U 盘安装（最简单，推荐）**
-1. 用电脑从 Releases 页面下载 `SixGodTV-v1.1.0.apk`，复制到 U 盘根目录。
+1. 用电脑从 Releases 页面下载 `NetTV-v1.1.2.apk`，复制到 U 盘根目录。
 2. 将 U 盘插到电视或电视盒子的 USB 接口上。
 3. 在电视上打开自带的**「文件管理」**（或「媒体中心 / U 盘助手」），找到 U 盘里的 APK 文件，按遥控器确认键安装即可。
 
@@ -31,9 +31,9 @@
 2. 在同一 Wi-Fi 下的电脑终端执行：
    ```bash
    adb connect <电视局域网IP>:5555
-   adb install -r SixGodTV-v1.1.0.apk
+   adb install -r NetTV-v1.1.2.apk
    ```
-3. 看到 `Success` 即安装成功。SixGod TV 已注册电视桌面入口（`LEANBACK_LAUNCHER`），可直接在电视应用列表中打开。
+3. 看到 `Success` 即安装成功。Net TV 已注册电视桌面入口（`LEANBACK_LAUNCHER`），可直接在电视应用列表中打开。
 
 ---
 

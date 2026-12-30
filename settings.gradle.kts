@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SixGodTV"
+rootProject.name = "NetTV"
 include(":app")
