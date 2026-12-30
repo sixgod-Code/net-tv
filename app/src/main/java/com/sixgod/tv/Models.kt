@@ -59,9 +59,24 @@ enum class SourcePreset(
         key = "custom_only",
         label = "仅自定义多源订阅",
         feeds = emptyList()
+    ),
+    ADULT_18(
+        key = "adult_18",
+        label = "成人频道（18+）",
+        feeds = listOf(
+            // iptv-org 已于 2024-01-30 停止分发 XXX 分类；此处使用仍在维护且已核验可访问的公开成人直播列表。
+            SourceFeed("https://adultiptv.net/chs.m3u", "🔞 成人频道"),
+            SourceFeed("https://cdn.jsdelivr.net/gh/iptvjs/iptv@main/adultiptv_chs.m3u", "🔞 成人频道"),
+            SourceFeed("https://raw.githubusercontent.com/iptvjs/iptv/main/adultiptv_chs.m3u", "🔞 成人频道")
+        )
     );
 
     companion object {
+        const val ADULT_GROUP = "🔞 成人频道"
+
+        val ADULT_FEEDS: List<SourceFeed>
+            get() = ADULT_18.feeds
+
         fun fromKey(key: String?): SourcePreset =
             entries.firstOrNull { it.key == key } ?: ALL_IN_ONE
     }

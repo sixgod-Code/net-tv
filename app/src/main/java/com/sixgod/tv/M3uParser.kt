@@ -10,6 +10,9 @@ object M3uParser {
     private val GROUP_REGEX = Regex("""group-title="([^"]*)"""")
     private val LOGO_REGEX = Regex("""tvg-logo="([^"]*)"""")
     private val IPV6_URL_REGEX = Regex("""^https?://\[[0-9a-fA-F:]+\]""")
+    private val BLOCKED_MINOR_HINT_REGEX = Regex(
+        """(?i)(teen|lolita|loli|child|underage|preteen|pre-teen|schoolgirl|jailbait|萝莉|幼女|幼态|小学生)"""
+    )
 
     private data class MutableChannel(
         val id: String,
@@ -25,6 +28,8 @@ object M3uParser {
         for (payload in payloads) {
             if (payload.content.isBlank()) continue
             val lines = payload.content.lineSequence().map { it.trim() }.toList()
+            // HLS media playlists (#EXT-X-TARGETDURATION) are streams, not channel lists.
+            if (lines.any { it.startsWith("#EXT-X-TARGETDURATION", ignoreCase = true) }) continue
             val isM3u = lines.any {
                 it.startsWith("#EXTM3U", ignoreCase = true) || it.startsWith("#EXTINF", ignoreCase = true)
             }
@@ -118,6 +123,9 @@ object M3uParser {
         if (name.isBlank() || url.isBlank()) return false
         if (group.contains("更新时间") || group.contains("公告") || group.contains("通知")) return false
         if (name.matches(Regex("""^20\d{2}-\d{2}-\d{2}.*"""))) return false
+        if (BLOCKED_MINOR_HINT_REGEX.containsMatchIn(name) || BLOCKED_MINOR_HINT_REGEX.containsMatchIn(group)) {
+            return false
+        }
         if (filterIpv6 && IPV6_URL_REGEX.containsMatchIn(url)) return false
         return true
     }
@@ -140,7 +148,7 @@ object M3uParser {
         return if (group.startsWith("🇭🇰") || group.startsWith("🇹🇼") || group.startsWith("🇯🇵") ||
             group.startsWith("🇰🇷") || group.startsWith("🇺🇸") || group.startsWith("🇬🇧") ||
             group.startsWith("🎬") || group.startsWith("⚽") || group.startsWith("🌍") ||
-            group.startsWith("📰") || group.startsWith("🌐")
+            group.startsWith("📰") || group.startsWith("🌐") || group.startsWith("🔞")
         ) {
             "$group::$base"
         } else {
